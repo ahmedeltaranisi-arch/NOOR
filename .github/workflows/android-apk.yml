@@ -21,12 +21,14 @@ jobs:
   build-apk:
     name: Compile & Sign NOOR Android APK
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: "17"
@@ -51,13 +53,18 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: bash scripts/build-android-apk.sh
 
-      - name: Verify APK Signature
+      - name: Verify APK Signature & Publish Blob Digest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
           if [ -n "$APKSIGNER" ]; then
             "$APKSIGNER" verify --verbose releases/NOOR-v1.0.0.apk
           fi
           ls -lh releases/
+          python3 -c 'import base64,json; b64=base64.b64encode(open("releases/NOOR-v1.0.0.apk","rb").read()).decode(); json.dump({"content":b64,"encoding":"base64"},open("/tmp/apk-blob.json","w"))'
+          BLOB_SHA="$(gh api "repos/${{ github.repository }}/git/blobs" --method POST --input /tmp/apk-blob.json --jq .sha)"
+          echo "::warning title=APK_BLOB_SHA::${BLOB_SHA}"
 
       - name: Upload Ready-to-Install Android APK
         uses: actions/upload-artifact@v4
