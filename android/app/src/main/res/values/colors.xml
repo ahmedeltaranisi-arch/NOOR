@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FAF8F3</color>
+    <color name="noor_bg_light">#FAF8F3</color>
+    <color name="noor_bg_dark">#0B1512</color>
+    <color name="noor_surface_light">#FFFFFF</color>
+    <color name="noor_surface_dark">#12211C</color>
+    <color name="noor_emerald">#0D6B4B</color>
+    <color name="noor_emerald_dark">#17996D</color>
+    <color name="noor_gold">#C69214</color>
+    <color name="noor_text_light">#132A22</color>
+    <color name="noor_text_dark">#F3F6F4</color>
+    <color name="noor_muted_light">#556B63</color>
+    <color name="noor_muted_dark">#9EB3AA</color>
+</resources>

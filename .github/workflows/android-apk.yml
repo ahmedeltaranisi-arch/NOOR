@@ -1,0 +1,76 @@
+name: Build NOOR Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - "arena/**"
+    paths:
+      - "android/**"
+      - "scripts/build-android-apk.sh"
+      - ".github/workflows/android-apk.yml"
+  workflow_dispatch:
+    inputs:
+      web_url:
+        description: "رابط موقع نور المراد ربط التطبيق به"
+        required: false
+        default: "https://noor-eltaranisi.vercel.app"
+        type: string
+
+jobs:
+  build-apk:
+    name: Compile & Sign NOOR Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Accept Android SDK Licenses
+        run: |
+          if [ -d "${ANDROID_HOME:-}" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null 2>&1 || true
+          fi
+
+      - name: Set up Gradle 8.10.2
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Build Signed APK & Google Play AAB
+        env:
+          NOOR_WEB_URL: ${{ inputs.web_url || 'https://noor-eltaranisi.vercel.app' }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: bash scripts/build-android-apk.sh
+
+      - name: Verify APK Signature
+        run: |
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)"
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --verbose releases/NOOR-v1.0.0.apk
+          fi
+          ls -lh releases/
+
+      - name: Upload Ready-to-Install Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOOR-Android-APK
+          path: releases/NOOR-v1.0.0.apk
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload Google Play Store Bundle (AAB)
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOOR-Google-Play-AAB
+          path: releases/NOOR-v1.0.0.aab
+          if-no-files-found: error
+          retention-days: 90

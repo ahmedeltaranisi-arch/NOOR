@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- 8-pointed Islamic star (Rub el Hizb) monochrome silhouette for status bar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M12,1.5 L15.1,4.9 L19.6,4.9 L19.6,9.4 L23,12.5 L19.6,15.6 L19.6,20.1 L15.1,20.1 L12,23.5 L8.9,20.1 L4.4,20.1 L4.4,15.6 L1,12.5 L4.4,9.4 L4.4,4.9 L8.9,4.9 Z M12,7.5 A5,5 0 1,0 16.5,14.7 A4,4 0 1,1 12,7.5 Z" />
+</vector>

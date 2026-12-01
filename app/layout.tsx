@@ -6,6 +6,7 @@ import { Header } from "@/components/navigation/Header";
 import { MobileBottomNav } from "@/components/navigation/MobileBottomNav";
 import { Footer } from "@/components/layout/Footer";
 import { PrayerAlertWatcher } from "@/components/prayer/PrayerAlertWatcher";
+import { PwaAndAndroidBridge } from "@/components/pwa/PwaAndAndroidBridge";
 import { getSiteUrl } from "@/lib/utils";
 
 const cairoFont = localFont({
@@ -117,6 +118,7 @@ export default function RootLayout({
           <Footer />
           <MobileBottomNav />
           <PrayerAlertWatcher />
+          <PwaAndAndroidBridge />
         </ThemeProvider>
       </body>
     </html>

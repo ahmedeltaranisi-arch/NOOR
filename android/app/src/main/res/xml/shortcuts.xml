@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="prayer_times"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_prayers_short"
+        android:shortcutLongLabel="@string/shortcut_prayers_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="eg.noor.islamic"
+            android:targetClass="eg.noor.islamic.MainActivity"
+            android:data="noor://open/prayer-times" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="quran"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_quran_short"
+        android:shortcutLongLabel="@string/shortcut_quran_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="eg.noor.islamic"
+            android:targetClass="eg.noor.islamic.MainActivity"
+            android:data="noor://open/quran" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="qibla"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_qibla_short"
+        android:shortcutLongLabel="@string/shortcut_qibla_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="eg.noor.islamic"
+            android:targetClass="eg.noor.islamic.MainActivity"
+            android:data="noor://open/qibla" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="adhkar"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_adhkar_short"
+        android:shortcutLongLabel="@string/shortcut_adhkar_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="eg.noor.islamic"
+            android:targetClass="eg.noor.islamic.MainActivity"
+            android:data="noor://open/adhkar" />
+    </shortcut>
+</shortcuts>

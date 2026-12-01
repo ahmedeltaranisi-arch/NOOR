@@ -60,6 +60,8 @@ export function QiblaCompassView() {
   useEffect(() => {
     if (sensorStatus !== "active") return;
 
+    let hasAbsoluteHeading = false;
+
     const handleOrientation = (event: Event) => {
       const e = event as ExtendedDeviceOrientationEvent;
       let heading: number | null = null;
@@ -70,6 +72,14 @@ export function QiblaCompassView() {
           setNeedsCalibration(true);
         }
       } else if (typeof e.alpha === "number") {
+        const isAbsoluteEvent =
+          event.type === "deviceorientationabsolute" || e.absolute === true;
+        if (isAbsoluteEvent) {
+          hasAbsoluteHeading = true;
+        } else if (hasAbsoluteHeading) {
+          // Prevent non-absolute Android orientation events from overriding magnetic north
+          return;
+        }
         heading = (360 - e.alpha) % 360;
       }
 

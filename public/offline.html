@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>نور | NOOR — غير متصل بالإنترنت</title>
+    <style>
+      :root {
+        --bg: #faf8f3;
+        --card: #ffffff;
+        --text: #132a22;
+        --muted: #556b63;
+        --primary: #0d6b4b;
+        --primary-fg: #ffffff;
+        --gold: #c69214;
+        --border: #e4dfd3;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1512;
+          --card: #12211c;
+          --text: #f3f6f4;
+          --muted: #9eb3aa;
+          --primary: #17996d;
+          --primary-fg: #ffffff;
+          --gold: #dfb13b;
+          --border: #1f362e;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+        text-align: center;
+      }
+      .card {
+        max-width: 420px;
+        width: 100%;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 32px 24px;
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+      }
+      .logo {
+        width: 88px;
+        height: 88px;
+        margin: 0 auto 18px;
+        display: block;
+      }
+      .badge {
+        display: inline-block;
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--gold);
+        background: rgba(198, 146, 20, 0.12);
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 22px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        line-height: 1.5;
+      }
+      p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--muted);
+        margin-bottom: 24px;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 13px 18px;
+        border-radius: 16px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: opacity 0.15s ease;
+      }
+      .btn-primary {
+        background: var(--primary);
+        color: var(--primary-fg);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+      }
+      .btn:active {
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <img src="/logo-mark.png" alt="شعار نور" class="logo" />
+      <span class="badge">نور | NOOR</span>
+      <h1>لا يوجد اتصال بالإنترنت حاليًا</h1>
+      <p>
+        تعذر تحميل هذه الصفحة لعدم توفر الاتصال بالشبكة. الصفحات التي قمت بزيارتها مسبقًا
+        تعمل تلقائيًا بدون إنترنت، ويمكنك إعادة المحاولة فور عودة الاتصال.
+      </p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" onclick="window.location.reload()">
+          إعادة المحاولة الآن
+        </button>
+        <a href="/" class="btn btn-outline">العودة إلى الصفحة الرئيسية</a>
+      </div>
+    </main>
+  </body>
+</html>

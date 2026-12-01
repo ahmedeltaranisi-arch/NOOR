@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">نور | NOOR</string>
+    <string name="app_subtitle">المنصة الإسلامية المتكاملة لمصر</string>
+    <string name="shortcut_prayers_short">المواقيت</string>
+    <string name="shortcut_prayers_long">مواقيت الصلاة في مصر</string>
+    <string name="shortcut_quran_short">القرآن</string>
+    <string name="shortcut_quran_long">القرآن الكريم كاملًا</string>
+    <string name="shortcut_qibla_short">القبلة</string>
+    <string name="shortcut_qibla_long">اتجاه القبلة والبوصلة</string>
+    <string name="shortcut_adhkar_short">الأذكار</string>
+    <string name="shortcut_adhkar_long">أذكار الصباح والمساء</string>
+    <string name="offline_title">لا يوجد اتصال بالإنترنت</string>
+    <string name="offline_message">تأكد من اتصالك بشبكة Wi-Fi أو بيانات الهاتف لتحميل محتوى منصة نور، ثم اضغط على إعادة المحاولة.</string>
+    <string name="offline_retry">إعادة المحاولة</string>
+    <string name="exit_press_again">اضغط مرة أخرى للخروج من تطبيق نور</string>
+    <string name="notif_channel_name">تنبيهات مواقيت الصلاة والأذان</string>
+    <string name="notif_channel_desc">إشعارات دخول وقت الصلاة، الأذان، وتذكير الإقامة من منصة نور</string>
+    <string name="share_chooser_title">مشاركة عبر</string>
+    <string name="print_job_name">إمساكية وجدول مواقيت الصلاة - نور NOOR</string>
+</resources>

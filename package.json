@@ -10,7 +10,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "android:apk": "bash scripts/build-android-apk.sh"
   },
   "dependencies": {
     "@fontsource/amiri": "^5.2.5",
