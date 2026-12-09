@@ -142,7 +142,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-1 px-2.5 sm:h-14 sm:gap-1.5 sm:px-4 lg:px-5">
+        <div className="mx-auto flex h-11 max-w-7xl items-center justify-between gap-1 px-2.5 sm:h-12 sm:gap-1.5 sm:px-4 lg:px-5">
           {/* Official Brand Logo — Compact & Responsive */}
           <Link
             href="/"
@@ -153,11 +153,11 @@ export function Header() {
               alt="شعار منصة نور الإسلامية"
               width={36}
               height={36}
-              className="h-7 w-7 shrink-0 object-contain drop-shadow-sm sm:h-8 sm:w-8 xl:h-9 xl:w-9"
+              className="h-6 w-6 shrink-0 object-contain drop-shadow-sm sm:h-7 sm:w-7 xl:h-8 xl:w-8"
             />
             <div className="flex flex-col justify-center">
               <div className="flex items-center gap-1 whitespace-nowrap">
-                <span className="text-sm font-extrabold leading-none tracking-tight text-foreground sm:text-base xl:text-lg">
+                <span className="text-[13px] font-extrabold leading-none tracking-tight text-foreground sm:text-sm xl:text-base">
                   نور
                 </span>
                 <span className="hidden rounded bg-gold/15 px-1 py-0.5 text-[9px] font-bold tracking-widest text-gold min-[360px]:inline-block lg:hidden 2xl:inline-block">
@@ -187,7 +187,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-lg px-1.5 text-[10.5px] font-bold transition-all xl:h-7.5 xl:px-2 xl:text-[11px] 2xl:h-8 2xl:gap-1.5 2xl:px-2.5 2xl:text-xs",
+                    "inline-flex h-[22px] items-center gap-0.5 whitespace-nowrap rounded-md px-1 text-[9px] font-semibold leading-none transition-all xl:h-[24px] xl:px-1.5 xl:text-[9.5px] 2xl:h-[26px] 2xl:gap-1 2xl:px-2 2xl:text-[10.5px]",
                     isActive
                       ? "bg-primary text-primary-foreground shadow-sm"
                       : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
@@ -195,7 +195,7 @@ export function Header() {
                 >
                   <Icon
                     className={cn(
-                      "h-3 w-3 shrink-0 xl:h-3.5 xl:w-3.5",
+                      "h-2.5 w-2.5 shrink-0 xl:h-[11px] xl:w-[11px] 2xl:h-3 2xl:w-3",
                       isActive ? "text-gold" : "text-primary/80"
                     )}
                   />
@@ -214,7 +214,7 @@ export function Header() {
               aria-expanded={isAdhanMenuOpen}
               aria-label="مشغل الأذان وأصوات الشيوخ"
               className={cn(
-                "inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-lg border px-2 text-[10.5px] font-extrabold shadow-sm transition active:scale-95 sm:px-2.5 sm:text-[11px]",
+                "inline-flex h-[26px] items-center gap-1 whitespace-nowrap rounded-md border px-1.5 text-[9.5px] font-bold shadow-sm transition active:scale-95 sm:h-7 sm:px-2 sm:text-[10px]",
                 audioState.playing
                   ? "border-red-500 bg-red-600 text-white hover:bg-red-700"
                   : isAdhanMenuOpen
@@ -224,12 +224,12 @@ export function Header() {
             >
               {audioState.playing ? (
                 <>
-                  <Square className="h-2.5 w-2.5 shrink-0 fill-current sm:h-3 sm:w-3" />
+                  <Square className="h-2.5 w-2.5 shrink-0 fill-current" />
                   <span>الأذان يعمل</span>
                 </>
               ) : (
                 <>
-                  <Volume2 className="h-3 w-3 shrink-0 text-primary sm:h-3.5 sm:w-3.5" />
+                  <Volume2 className="h-2.5 w-2.5 shrink-0 text-primary sm:h-3 sm:w-3" />
                   <span>الأذان</span>
                 </>
               )}
@@ -240,10 +240,10 @@ export function Header() {
               type="button"
               onClick={() => setIsLocationModalOpen(true)}
               aria-label="تغيير المحافظة أو المركز أو القرية"
-              className="inline-flex h-8 items-center gap-1 whitespace-nowrap rounded-lg border border-border bg-card/90 px-2 text-[10.5px] font-bold text-foreground shadow-sm transition hover:border-primary/50 hover:bg-secondary active:scale-95 sm:px-2.5 sm:text-[11px]"
+              className="inline-flex h-[26px] items-center gap-1 whitespace-nowrap rounded-md border border-border bg-card/90 px-1.5 text-[9.5px] font-semibold text-foreground shadow-sm transition hover:border-primary/50 hover:bg-secondary active:scale-95 sm:h-7 sm:px-2 sm:text-[10px]"
             >
-              <MapPin className="h-3 w-3 shrink-0 text-primary sm:h-3.5 sm:w-3.5" />
-              <span className="max-w-[82px] truncate min-[380px]:max-w-[105px] sm:max-w-[135px] lg:max-w-[105px] xl:max-w-[140px]">
+              <MapPin className="h-2.5 w-2.5 shrink-0 text-primary sm:h-3 sm:w-3" />
+              <span className="max-w-[76px] truncate min-[380px]:max-w-[96px] sm:max-w-[120px] lg:max-w-[96px] xl:max-w-[125px]">
                 {location.governorateNameAr} - {location.cityNameAr}
               </span>
             </button>
