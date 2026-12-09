@@ -55,8 +55,17 @@ export function WeatherExplorer() {
     "forecast"
   );
 
-  const { data, status, errorAr, isStale, staleSince, refresh } =
-    useWeatherForecast(location, 16);
+  const {
+    data,
+    status,
+    errorAr,
+    isStale,
+    staleSince,
+    refresh,
+    todayKey,
+    currentHourKey,
+    needsRefresh,
+  } = useWeatherForecast(location, 16);
 
   useEffect(() => {
     setLocation(getSavedLocation());
@@ -72,10 +81,17 @@ export function WeatherExplorer() {
 
   const timezone = getTimezoneForLocation(location);
 
+  /**
+   * The default day is *today in the location timezone* — recomputed as the
+   * clock advances, so the page never stays pinned on the day/hour it was
+   * opened at (e.g. 1 PM from a cached payload).
+   */
   const activeDate = useMemo(() => {
     if (selectedDate) return selectedDate;
+    const hasToday = data?.daily.some((day) => day.date === todayKey);
+    if (hasToday) return todayKey;
     return data?.daily[0]?.date ?? null;
-  }, [selectedDate, data]);
+  }, [selectedDate, data, todayKey]);
 
   const activeDay: WeatherDayForecast | null = useMemo(() => {
     if (!data || !activeDate) return null;
@@ -88,21 +104,16 @@ export function WeatherExplorer() {
   }, [data, activeDate]);
 
   /**
-   * Index of the current hour *within the shown day*, computed from the
-   * provider's own local timestamp (`current.time`) so it stays correct for
-   * any timezone in the world, not just the visitor's device timezone.
+   * Index of the current hour *within the shown day*. Derived from the live
+   * location clock (`currentHourKey`), so the highlight moves automatically
+   * every hour and stays correct for any timezone in the world.
    */
   const nowIndex = useMemo(() => {
-    if (!data) return -1;
-    const todayKey = data.daily[0]?.date;
-    if (activeDate !== todayKey) return -1;
-    const currentHourKey = `${data.current.time.slice(0, 13)}:00`;
-    const within = activeHours.findIndex(
-      (hour) => hour.time === currentHourKey
-    );
+    if (!data || activeDate !== todayKey || activeHours.length === 0) return -1;
+    const within = activeHours.findIndex((hour) => hour.time === currentHourKey);
     if (within !== -1) return within;
     return findCurrentHourIndex(activeHours);
-  }, [data, activeDate, activeHours]);
+  }, [data, activeDate, todayKey, currentHourKey, activeHours]);
 
   const handleSelectLocation = (next: UserLocation) => {
     saveLocation(next);
@@ -282,6 +293,20 @@ export function WeatherExplorer() {
 
           {data && status === "success" ? (
             <>
+              {needsRefresh && !isStale ? (
+                <div className="flex items-center justify-between gap-2 rounded-2xl border border-border bg-muted/40 px-3 py-2 text-[11px] font-semibold text-muted-foreground">
+                  <span>بيانات هذه النسخة قديمة — جارٍ تحديثها تلقائيًا…</span>
+                  <button
+                    type="button"
+                    onClick={refresh}
+                    className="inline-flex items-center gap-1 rounded-lg bg-primary px-2 py-1 text-[10.5px] font-bold text-primary-foreground"
+                  >
+                    <RefreshCw className="h-3 w-3" />
+                    تحديث الآن
+                  </button>
+                </div>
+              ) : null}
+
               {isStale ? (
                 <div className="flex items-start gap-2 rounded-2xl border border-amber-300 bg-amber-500/10 p-3 text-[11px] font-semibold text-amber-800">
                   <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />

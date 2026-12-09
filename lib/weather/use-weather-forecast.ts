@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { WeatherForecastPayload, UserLocation } from "@/types";
-import { findCurrentHourIndex, getTimezoneForLocation } from "@/lib/weather";
+import {
+  findCurrentHourIndex,
+  getNowInTimezone,
+  getTimezoneForLocation,
+  isWeatherSnapshotFresh,
+  resolveCurrentHourKey,
+} from "@/lib/weather";
 import {
   getCachedWeatherSnapshot,
   saveWeatherSnapshot,
@@ -20,11 +26,22 @@ export interface UseWeatherForecastResult {
   staleSince: string | null;
   /** Hour bucket that matches the current local time (0 … 383). */
   currentHourIndex: number;
+  /** `YYYY-MM-DD` of "now" in the location timezone. */
+  todayKey: string;
+  /** `YYYY-MM-DDTHH:00` of "now" in the location timezone. */
+  currentHourKey: string;
+  /** True when the payload only serves hours that are already in the past. */
+  needsRefresh: boolean;
   refresh: () => void;
   lastFetchedAt: string | null;
 }
 
 const DEFAULT_FORECAST_DAYS = 16;
+
+/** How often the "now" clock is re-read so the page moves on its own. */
+const CLOCK_TICK_MS = 60_000;
+/** How often a fresh forecast is fetched while the page stays open. */
+const AUTO_REFRESH_MS = 10 * 60_000;
 
 /**
  * Loads the full 16-day × 24-hour forecast for a location through the
@@ -41,6 +58,7 @@ export function useWeatherForecast(
   const [lastFetchedAt, setLastFetchedAt] = useState<string | null>(null);
   const [staleSince, setStaleSince] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
+  const [clockTick, setClockTick] = useState(0);
   const abortRef = useRef<AbortController | null>(null);
 
   const latitude = location?.latitude ?? null;
@@ -51,6 +69,27 @@ export function useWeatherForecast(
         .filter(Boolean)
         .join(" - ")
     : "";
+
+  // Keep "now" live: re-render every minute and refetch every 10 minutes.
+  useEffect(() => {
+    const tick = window.setInterval(() => setClockTick((n) => n + 1), CLOCK_TICK_MS);
+    const autoRefresh = window.setInterval(
+      () => setReloadToken((n) => n + 1),
+      AUTO_REFRESH_MS
+    );
+    const handleVisible = () => {
+      if (document.visibilityState === "visible") {
+        setClockTick((n) => n + 1);
+        setReloadToken((n) => n + 1);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisible);
+    return () => {
+      window.clearInterval(tick);
+      window.clearInterval(autoRefresh);
+      document.removeEventListener("visibilitychange", handleVisible);
+    };
+  }, []);
 
   useEffect(() => {
     if (latitude === null || longitude === null) {
@@ -121,6 +160,15 @@ export function useWeatherForecast(
 
   const refresh = useCallback(() => setReloadToken((n) => n + 1), []);
 
+  const nowInfo = getNowInTimezone(timezone);
+  // The highlighted hour always follows the location's clock (never a frozen
+  // payload timestamp), and is recomputed on every minute tick.
+  const currentHourKey = resolveCurrentHourKey(timezone, data?.current.time);
+  const todayKey = nowInfo.dateKey;
+  const needsRefresh =
+    data !== null && !isWeatherSnapshotFresh(data.current.time, 90);
+  void clockTick;
+
   return {
     data,
     status,
@@ -128,6 +176,9 @@ export function useWeatherForecast(
     isStale: staleSince !== null,
     staleSince,
     currentHourIndex: data ? findCurrentHourIndex(data.hourly) : 0,
+    todayKey,
+    currentHourKey,
+    needsRefresh,
     refresh,
     lastFetchedAt,
   };

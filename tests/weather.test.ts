@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  getNowInTimezone,
+  isWeatherSnapshotFresh,
+  resolveCurrentHourKey,
   buildOpenMeteoUrl,
   formatHourArabic,
   getUvLabel,
@@ -204,6 +207,43 @@ describe("Weather — response normalisation", () => {
   it("formats hour labels in Arabic", () => {
     expect(formatHourArabic("2026-10-20T15:00")).toContain("عصرًا");
     expect(formatHourArabic("nonsense")).toBe("—");
+  });
+});
+
+describe("Weather — live clock (auto current hour)", () => {
+  // 2026-10-20T09:05:00Z → Cairo (UTC+3 in DST) = 12:05 local
+  const now = new Date("2026-10-20T09:05:00Z");
+
+  it("derives the local date and hour in the location timezone", () => {
+    const cairo = getNowInTimezone("Africa/Cairo", now);
+    expect(cairo.hour).toBe(12);
+    expect(cairo.minute).toBe(5);
+    expect(cairo.hourKey).toBe("2026-10-20T12:00");
+    expect(cairo.dateKey).toBe("2026-10-20");
+
+    const london = getNowInTimezone("Europe/London", now);
+    expect(london.hourKey).toBe("2026-10-20T10:00");
+  });
+
+  it("falls back safely for unknown timezones", () => {
+    const zone = getNowInTimezone("Not/AZone", now);
+    expect(zone.hourKey).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:00$/);
+  });
+
+  it("trusts a fresh payload hour but ignores a stale one", () => {
+    const fresh = new Date().toISOString().slice(0, 16);
+    expect(resolveCurrentHourKey("Africa/Cairo", fresh)).toBe(
+      `${fresh.slice(0, 13)}:00`
+    );
+    const live = resolveCurrentHourKey("Africa/Cairo", "2025-01-01T13:00");
+    expect(live).toBe(getNowInTimezone("Africa/Cairo").hourKey);
+    expect(live).not.toBe("2025-01-01T13:00");
+  });
+
+  it("detects snapshot freshness", () => {
+    expect(isWeatherSnapshotFresh(new Date().toISOString())).toBe(true);
+    expect(isWeatherSnapshotFresh("2020-01-01T13:00")).toBe(false);
+    expect(isWeatherSnapshotFresh(null)).toBe(false);
   });
 });
 

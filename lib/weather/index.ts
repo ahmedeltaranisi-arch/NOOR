@@ -425,6 +425,82 @@ export function getTimezoneForLocation(location: {
   return EGYPT_TIMEZONE;
 }
 
+/**
+ * Current wall-clock date/hour inside a given IANA timezone.
+ * Used so "now" is always the *location's* current hour (e.g. Egypt while the
+ * visitor's device is elsewhere), and so the page advances by itself at the
+ * top of every hour instead of staying frozen on the hour it was opened.
+ */
+export function getNowInTimezone(
+  timezone: string,
+  now: Date = new Date()
+): { dateKey: string; hourKey: string; hour: number; minute: number } {
+  const safeZone = timezone && timezone.trim() ? timezone : EGYPT_TIMEZONE;
+  try {
+    const parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: safeZone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).formatToParts(now);
+
+    const pick = (type: string) =>
+      parts.find((part) => part.type === type)?.value ?? "";
+
+    const dateKey = `${pick("year")}-${pick("month")}-${pick("day")}`;
+    const rawHour = Number(pick("hour"));
+    const hour = Number.isFinite(rawHour) ? rawHour % 24 : now.getUTCHours();
+    const minute = Number(pick("minute")) || 0;
+    const hourKey = `${dateKey}T${String(hour).padStart(2, "0")}:00`;
+    return { dateKey, hourKey, hour, minute };
+  } catch {
+    const iso = now.toISOString();
+    const dateKey = iso.slice(0, 10);
+    const hour = now.getUTCHours();
+    return {
+      dateKey,
+      hourKey: `${dateKey}T${String(hour).padStart(2, "0")}:00`,
+      hour,
+      minute: now.getUTCMinutes(),
+    };
+  }
+}
+
+/**
+ * The hourly bucket that should be highlighted as "now": derived from the
+ * device clock *in the location timezone*, so a cached or slightly stale
+ * payload never pins the highlight to an old hour such as 1 PM.
+ */
+export function resolveCurrentHourKey(
+  timezone: string,
+  payloadCurrentTime?: string | null
+): string {
+  if (payloadCurrentTime) {
+    const parsed = new Date(payloadCurrentTime);
+    if (!Number.isNaN(parsed.getTime())) {
+      const ageMinutes = Math.abs(Date.now() - parsed.getTime()) / 60_000;
+      if (ageMinutes <= 90) {
+        return `${payloadCurrentTime.slice(0, 13)}:00`;
+      }
+    }
+  }
+  return getNowInTimezone(timezone).hourKey;
+}
+
+/** True when a payload's `current.time` is older than `maxAgeMinutes`. */
+export function isWeatherSnapshotFresh(
+  currentTime: string | null | undefined,
+  maxAgeMinutes = 90
+): boolean {
+  if (!currentTime) return false;
+  const parsed = new Date(currentTime);
+  if (Number.isNaN(parsed.getTime())) return false;
+  return Math.abs(Date.now() - parsed.getTime()) / 60_000 <= maxAgeMinutes;
+}
+
 /** Returns the index of the hourly point closest to "now" (in the API timezone). */
 export function findCurrentHourIndex(hourly: WeatherHourlyPoint[]): number {
   if (hourly.length === 0) return 0;
