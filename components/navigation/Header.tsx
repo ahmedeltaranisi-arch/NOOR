@@ -18,6 +18,7 @@ import {
   ScrollText,
   Settings,
   Sparkles,
+  CloudSun,
   Square,
   Volume2,
   X,
@@ -45,6 +46,7 @@ import { cn } from "@/lib/utils";
 const NAV_ITEMS = [
   { href: "/", label: "الرئيسية", icon: Home },
   { href: "/prayer-times", label: "المواقيت", icon: Clock },
+  { href: "/weather", label: "الطقس", icon: CloudSun },
   { href: "/ramadan", label: "رمضان", icon: Moon },
   { href: "/qibla", label: "القبلة", icon: Compass },
   { href: "/quran", label: "القرآن", icon: BookOpen },

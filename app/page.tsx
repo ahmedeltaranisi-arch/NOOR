@@ -4,6 +4,7 @@ import {
   BookOpen,
   Calendar,
   CalendarRange,
+  CloudSun,
   Compass,
   HeartHandshake,
   Layers,
@@ -50,6 +51,13 @@ const FEATURED_TAFSIR_SURAHS = [
 ];
 
 const QUICK_ACCESS_CARDS = [
+  {
+    href: "/weather",
+    title: "حالة الطقس والأرصاد",
+    desc: "توقعات ١٦ يومًا لكل ساعة وأرشيف ٣٦٥ يومًا لجميع محافظات مصر الـ ٢٧ وقراها وعواصم العالم",
+    icon: CloudSun,
+    badge: "كل ساعة",
+  },
   {
     href: "/ramadan",
     title: "شهر رمضان المبارك",

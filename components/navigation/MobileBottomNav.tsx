@@ -8,6 +8,7 @@ import {
   Calendar,
   Clock,
   Compass,
+  CloudSun,
   Heart,
   Home,
   LayoutGrid,
@@ -30,6 +31,12 @@ const MAIN_MOBILE_TABS = [
 ];
 
 const MORE_DRAWER_LINKS = [
+  {
+    href: "/weather",
+    label: "الطقس والأرصاد",
+    desc: "توقعات ١٦ يومًا لكل ساعة وأرشيف ٣٦٥ يومًا لكل محافظة ومركز وقرية وعواصم العالم",
+    icon: CloudSun,
+  },
   {
     href: "/ramadan",
     label: "شهر رمضان المبارك",
@@ -91,6 +98,7 @@ export function MobileBottomNav() {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const isMoreActive = [
+    "/weather",
     "/ramadan",
     "/tafsir",
     "/hadith",
