@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Droplets, Umbrella, Wind } from "lucide-react";
 import type { WeatherDayForecast, WeatherHourlyPoint } from "@/types";
 import {
@@ -35,6 +35,19 @@ export function HourlyTracker({
   timezone,
 }: HourlyTrackerProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const nowRef = useRef<HTMLButtonElement | null>(null);
+  const stripRef = useRef<HTMLDivElement | null>(null);
+
+  // Bring the current hour into view inside the strip (never scrolls the page).
+  useEffect(() => {
+    if (nowIndex < 0) return;
+    const strip = stripRef.current;
+    const card = nowRef.current;
+    if (!strip || !card) return;
+    const target =
+      card.offsetLeft - strip.clientWidth / 2 + card.clientWidth / 2;
+    strip.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+  }, [nowIndex, hours.length]);
 
   const temps = hours.map((h) => h.temperatureC);
   const minTemp = temps.length ? Math.min(...temps) : 0;
@@ -135,7 +148,10 @@ export function HourlyTracker({
       </div>
 
       {/* Hour strip — scrolls internally, never the page */}
-      <div className="max-w-full overflow-x-auto pb-1 [scrollbar-width:thin]">
+      <div
+        ref={stripRef}
+        className="max-w-full overflow-x-auto pb-1 [scrollbar-width:thin]"
+      >
         <div className="flex min-w-full gap-1.5">
           {hours.map((hour, index) => {
             const isNow = index === nowIndex;
@@ -143,6 +159,7 @@ export function HourlyTracker({
             return (
               <button
                 key={hour.time}
+                ref={isNow ? nowRef : undefined}
                 type="button"
                 onClick={() => setActiveIndex(isActive ? null : index)}
                 aria-pressed={isActive}
