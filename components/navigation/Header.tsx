@@ -142,7 +142,7 @@ export function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 w-full border-b border-border/80 bg-background/95 backdrop-blur-md">
-        <div className="mx-auto flex h-11 max-w-7xl items-center justify-between gap-1 px-2.5 sm:h-[52px] sm:gap-1.5 sm:px-4 lg:px-5">
+        <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-1 px-2.5 sm:h-[54px] sm:gap-1.5 sm:px-4 lg:px-5">
           {/* Official Brand Logo — Compact & Responsive */}
           <Link
             href="/"
@@ -153,11 +153,11 @@ export function Header() {
               alt="شعار منصة نور الإسلامية"
               width={36}
               height={36}
-              className="h-7 w-7 shrink-0 object-contain drop-shadow-sm sm:h-8 sm:w-8 xl:h-8 xl:w-8"
+              className="h-7 w-7 shrink-0 object-contain drop-shadow-sm sm:h-8 sm:w-8 xl:h-9 xl:w-9"
             />
             <div className="flex flex-col justify-center">
               <div className="flex items-center gap-1 whitespace-nowrap">
-                <span className="text-sm font-extrabold leading-none tracking-tight text-foreground sm:text-[15px] xl:text-base">
+                <span className="text-[15px] font-extrabold leading-none tracking-tight text-foreground sm:text-base xl:text-[17px]">
                   نور
                 </span>
                 <span className="hidden rounded bg-gold/15 px-1 py-0.5 text-[9px] font-bold tracking-widest text-gold min-[360px]:inline-block lg:hidden 2xl:inline-block">
@@ -187,7 +187,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "inline-flex h-[26px] items-center gap-1 whitespace-nowrap rounded-lg px-1.5 text-[10px] font-bold leading-none transition-all xl:h-[27px] xl:px-1.5 xl:text-[10.5px] 2xl:h-7 2xl:gap-1 2xl:px-2 2xl:text-[11.5px]",
+                    "inline-flex h-[28px] items-center gap-1 whitespace-nowrap rounded-lg px-1.5 text-[10.5px] font-bold leading-none transition-all xl:h-[30px] xl:px-2 xl:text-[11px] 2xl:h-8 2xl:gap-1 2xl:px-2.5 2xl:text-xs",
                     isActive
                       ? "bg-primary text-primary-foreground shadow-sm"
                       : "text-muted-foreground hover:bg-secondary/80 hover:text-foreground"
@@ -195,7 +195,7 @@ export function Header() {
                 >
                   <Icon
                     className={cn(
-                      "h-[11px] w-[11px] shrink-0 xl:h-3 xl:w-3 2xl:h-3.5 2xl:w-3.5",
+                      "h-3 w-3 shrink-0 xl:h-[13px] xl:w-[13px] 2xl:h-3.5 2xl:w-3.5",
                       isActive ? "text-gold" : "text-primary/80"
                     )}
                   />
@@ -214,7 +214,7 @@ export function Header() {
               aria-expanded={isAdhanMenuOpen}
               aria-label="مشغل الأذان وأصوات الشيوخ"
               className={cn(
-                "inline-flex h-[28px] items-center gap-1 whitespace-nowrap rounded-lg border px-2 text-[10px] font-bold shadow-sm transition active:scale-95 sm:h-[30px] sm:px-2.5 sm:text-[10.5px]",
+                "inline-flex h-[30px] items-center gap-1 whitespace-nowrap rounded-lg border px-2 text-[10.5px] font-bold shadow-sm transition active:scale-95 sm:h-8 sm:px-2.5 sm:text-[11px]",
                 audioState.playing
                   ? "border-red-500 bg-red-600 text-white hover:bg-red-700"
                   : isAdhanMenuOpen
@@ -240,7 +240,7 @@ export function Header() {
               type="button"
               onClick={() => setIsLocationModalOpen(true)}
               aria-label="تغيير المحافظة أو المركز أو القرية"
-              className="inline-flex h-[28px] items-center gap-1 whitespace-nowrap rounded-lg border border-border bg-card/90 px-2 text-[10px] font-semibold text-foreground shadow-sm transition hover:border-primary/50 hover:bg-secondary active:scale-95 sm:h-[30px] sm:px-2.5 sm:text-[10.5px]"
+              className="inline-flex h-[30px] items-center gap-1 whitespace-nowrap rounded-lg border border-border bg-card/90 px-2 text-[10.5px] font-semibold text-foreground shadow-sm transition hover:border-primary/50 hover:bg-secondary active:scale-95 sm:h-8 sm:px-2.5 sm:text-[11px]"
             >
               <MapPin className="h-3 w-3 shrink-0 text-primary sm:h-3.5 sm:w-3.5" />
               <span className="max-w-[86px] truncate min-[380px]:max-w-[106px] sm:max-w-[132px] lg:max-w-[104px] xl:max-w-[138px]">
