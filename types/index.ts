@@ -37,6 +37,15 @@ export interface UserLocation {
   longitude: number;
   isCustomGps?: boolean;
   updatedAt?: string;
+  /**
+   * IANA timezone of the location (e.g. "Europe/London").
+   * Egyptian locations default to "Africa/Cairo"; world cities set their own.
+   */
+  timezone?: string;
+  /** Arabic label of the country, used for world-city weather search results. */
+  countryNameAr?: string;
+  /** True when the location is one of the curated world cities. */
+  isGlobalCity?: boolean;
 }
 
 export type PrayerId = "fajr" | "sunrise" | "dhuhr" | "asr" | "maghrib" | "isha";
@@ -540,3 +549,156 @@ export interface AyahCompareTafsirResult {
 }
 
 
+
+/* ============================================================================
+ * Weather (الطقس) — Open-Meteo WMO based models
+ * ==========================================================================*/
+
+export type WeatherCondition =
+  | "clear"
+  | "mostly-clear"
+  | "partly-cloudy"
+  | "overcast"
+  | "fog"
+  | "drizzle"
+  | "rain"
+  | "heavy-rain"
+  | "thunderstorm"
+  | "snow"
+  | "sandstorm";
+
+export interface WeatherHourlyPoint {
+  /** ISO local time as returned by the API (e.g. 2026-11-22T14:00). */
+  time: string;
+  hourLabelAr: string;
+  temperatureC: number;
+  apparentTemperatureC: number;
+  humidityPercent: number;
+  precipitationProbability: number;
+  precipitationMm: number;
+  cloudCoverPercent: number;
+  visibilityMeters: number;
+  windSpeedKmh: number;
+  windGustKmh: number;
+  windDirectionDeg: number;
+  uvIndex: number;
+  dewPointC: number | null;
+  weatherCode: number;
+  condition: WeatherCondition;
+  labelAr: string;
+  isNight: boolean;
+}
+
+export interface WeatherDayForecast {
+  /** YYYY-MM-DD in the location timezone. */
+  date: string;
+  weatherCode: number;
+  condition: WeatherCondition;
+  labelAr: string;
+  maxTempC: number;
+  minTempC: number;
+  apparentMaxC: number | null;
+  apparentMinC: number | null;
+  sunrise: string;
+  sunset: string;
+  uvIndexMax: number;
+  precipitationSumMm: number;
+  precipitationProbabilityMax: number;
+  windSpeedMaxKmh: number;
+  windDirectionDominant: number;
+}
+
+export interface WeatherCurrentSnapshot {
+  time: string;
+  temperatureC: number;
+  apparentTemperatureC: number;
+  humidityPercent: number;
+  precipitationMm: number;
+  cloudCoverPercent: number;
+  pressureHpa: number | null;
+  surfacePressureHpa: number | null;
+  windSpeedKmh: number;
+  windGustKmh: number;
+  windDirectionDeg: number;
+  isDay: boolean;
+  weatherCode: number;
+  condition: WeatherCondition;
+  labelAr: string;
+  uvIndex: number | null;
+  visibilityMeters: number | null;
+}
+
+export interface WeatherForecastPayload {
+  latitude: number;
+  longitude: number;
+  timezone: string;
+  placeNameAr: string;
+  updatedAt: string;
+  current: WeatherCurrentSnapshot;
+  hourly: WeatherHourlyPoint[];
+  daily: WeatherDayForecast[];
+}
+
+export interface GlobalCityWeather {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  countryAr: string;
+  countryCode: string;
+  latitude: number;
+  longitude: number;
+  timezone: string;
+}
+
+/* ============================================================================
+ * Weather archive (أرشيف الطقس) — real ERA5 reanalysis data from Open-Meteo
+ * ==========================================================================*/
+
+/** One day of the past year, summarised from the ERA5 reanalysis archive. */
+export interface WeatherArchiveDay {
+  /** YYYY-MM-DD */
+  date: string;
+  month: number;
+  maxTempC: number;
+  minTempC: number;
+  precipitationSumMm: number;
+  weatherCode: number;
+  condition: WeatherCondition;
+  labelAr: string;
+}
+
+/** Monthly normal computed from the archive days (real observed data). */
+export interface WeatherArchiveMonth {
+  /** 1 … 12 */
+  month: number;
+  labelAr: string;
+  avgMaxC: number;
+  avgMinC: number;
+  totalPrecipitationMm: number;
+  daysWithRain: number;
+  hottestDay: WeatherArchiveDay | null;
+  coldestDay: WeatherArchiveDay | null;
+}
+
+/** Payload of `/api/weather/archive?mode=year`. */
+export interface WeatherArchiveYearPayload {
+  latitude: number;
+  longitude: number;
+  timezone: string;
+  placeNameAr: string;
+  startDate: string;
+  endDate: string;
+  days: WeatherArchiveDay[];
+  months: WeatherArchiveMonth[];
+}
+
+/** Payload of `/api/weather/archive?mode=day&date=YYYY-MM-DD`. */
+export interface WeatherArchiveDayPayload {
+  latitude: number;
+  longitude: number;
+  timezone: string;
+  placeNameAr: string;
+  date: string;
+  hours: WeatherHourlyPoint[];
+  day: WeatherArchiveDay | null;
+}

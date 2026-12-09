@@ -28,6 +28,7 @@ export const STORAGE_KEYS = {
   DAILY_WIRD: "noor_daily_wird",
   ADHKAR_PROGRESS: "noor_adhkar_progress",
   TASBEEH_STATE: "noor_tasbeeh_state",
+  WEATHER_CACHE: "noor_weather_cache",
   SAVED_HADITHS: "noor_saved_hadiths",
 } as const;
 
@@ -67,6 +68,48 @@ export function saveLocation(location: UserLocation): void {
   writeStorage(STORAGE_KEYS.LOCATION, {
     ...location,
     updatedAt: new Date().toISOString(),
+  });
+}
+
+// 1-b. Weather cache (last successfully loaded forecast snapshot)
+export interface WeatherCacheEntry {
+  latitude: number;
+  longitude: number;
+  /** ISO timestamp of the fetch. */
+  fetchedAt: string;
+  payload: unknown;
+}
+
+/** Reads the cached weather snapshot for a coordinate pair (24h max age). */
+export function getCachedWeatherSnapshot(
+  latitude: number,
+  longitude: number,
+  maxAgeMs = 24 * 60 * 60 * 1000
+): WeatherCacheEntry | null {
+  const entry = readStorage<WeatherCacheEntry | null>(STORAGE_KEYS.WEATHER_CACHE, null);
+  if (!entry || !entry.payload || !entry.fetchedAt) return null;
+  if (
+    Math.abs(entry.latitude - latitude) > 0.01 ||
+    Math.abs(entry.longitude - longitude) > 0.01
+  ) {
+    return null;
+  }
+  const age = Date.now() - new Date(entry.fetchedAt).getTime();
+  if (!Number.isFinite(age) || age > maxAgeMs) return null;
+  return entry;
+}
+
+/** Stores the latest weather snapshot so the page still shows data offline. */
+export function saveWeatherSnapshot(
+  latitude: number,
+  longitude: number,
+  payload: unknown
+): void {
+  writeStorage<WeatherCacheEntry>(STORAGE_KEYS.WEATHER_CACHE, {
+    latitude,
+    longitude,
+    fetchedAt: new Date().toISOString(),
+    payload,
   });
 }
 
